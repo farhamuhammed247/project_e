@@ -28,4 +28,10 @@ export class Navbar {
   goToNotifications() {
     this.router.navigate(['/notifications']);
   }
+  showMenu = false;
+
+toggleMenu() {
+  this.showMenu = !this.showMenu;
+}
+
 }

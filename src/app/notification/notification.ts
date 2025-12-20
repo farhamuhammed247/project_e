@@ -1,5 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-notification',
@@ -9,6 +10,10 @@ import { Component } from '@angular/core';
   styleUrls: ['./notification.scss'], // ✅ plural
 })
 export class Notification {
+  constructor(private router: Router) {}
+   goBack() {
+    this.router.navigate(['/home']); // navigate back to home
+  }
   notifications = [
     {
       type: 'upcoming',
@@ -35,3 +40,9 @@ export class Notification {
     },
   ];
 }
+
+
+
+
+
+

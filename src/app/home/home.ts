@@ -3,8 +3,7 @@ import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { Navbar } from "../shared/navbar/navbar";
 import { Footer } from "../shared/footer/footer";
-
-declare const L: any;
+import * as L from 'leaflet';
 
 @Component({
   selector: 'app-home',
@@ -14,7 +13,7 @@ declare const L: any;
   styleUrls: ['./home.scss'],
 })
 export class Home implements AfterViewInit {
-  constructor(private router: Router) {}
+  private map!: L.Map;
 
   doctors = [
     {
@@ -25,7 +24,9 @@ export class Home implements AfterViewInit {
       time: '9:30am - 8:00pm',
       price: 350,
       image: '/assets/Rectangle 1673.png',
-    },
+    }
+
+    ,
     {
       name: 'Robert Johnson',
       specialty: 'Orthopedic',
@@ -55,38 +56,7 @@ export class Home implements AfterViewInit {
     },
   ];
 
-  ngAfterViewInit() {
-    setTimeout(() => this.initMap(), 0);
-  }
-
-  initMap() {
-    if (!navigator.geolocation) return;
-
-    navigator.geolocation.getCurrentPosition(
-      (pos) => this.loadMap(pos.coords.latitude, pos.coords.longitude),
-      () => this.loadMap(30.0444, 31.2357) // Cairo fallback
-    );
-  }
-
-  loadMap(lat: number, lng: number) {
-    const map = L.map('map', {
-      zoomControl: false,
-      attributionControl: false,
-    }).setView([lat, lng], 13);
-
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      maxZoom: 19,
-    }).addTo(map);
-
-    L.marker([lat, lng]).addTo(map);
-  }
-
-  goToSearch() {
-    this.router.navigate(['/search-doctor']);
-  }
-
-    stars = Array(5);
-
+  stars = Array(5);
   avatars = [
     '/assets/Image Grup.png',
     '/assets/Image Grup.png',
@@ -94,7 +64,6 @@ export class Home implements AfterViewInit {
     '/assets/Image Grup.png',
     '/assets/Image Grup.png'
   ];
-
 
   faqs = [
     { question: 'What is this app used for?' },
@@ -104,4 +73,46 @@ export class Home implements AfterViewInit {
     { question: 'What payment are supported' },
     { question: 'How do I edit my profile?' }
   ];
+
+  constructor(private router: Router) {}
+
+  ngAfterViewInit(): void {
+    this.initMap();
+  }
+
+ initMap() {
+  this.map = L.map('map', { zoomControl: false });
+
+  // Tile Layer
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '© OpenStreetMap'
+  }).addTo(this.map);
+
+  // Custom icon
+ const customIcon = L.divIcon({
+  html: '<i class="fa-solid fa-location-crosshairs" style="font-size: 24px; color: blue;"></i>',
+  className: '', // remove default 'leaflet-div-icon' styling
+  iconSize: [30, 40],
+  iconAnchor: [15, 40] // where the icon points on the map
+});
+
+
+  const setMarker = (lat: number, lng: number) => {
+    this.map.setView([lat, lng], 14);
+    L.marker([lat, lng], { icon: customIcon }).addTo(this.map);
+  };
+
+  if (navigator.geolocation) {
+    navigator.geolocation.getCurrentPosition(
+      (position) => setMarker(position.coords.latitude, position.coords.longitude),
+      () => setMarker(30.0444, 31.2357) // fallback Cairo
+    );
+  } else {
+    setMarker(30.0444, 31.2357);
+  }
+}
+
+  goToSearch() {
+    this.router.navigate(['/search-doctor']);
+  }
 }

@@ -137,7 +137,7 @@
 
   padding: 2px 5px;
   border: 1px solid #e5e7eb;   /* gray border */
-  border-radius:20px;
+  border-radius:40px;
 
   background: #ffffff;
   font-size: 13px;
@@ -148,7 +148,9 @@
   height: auto;
 }
 
-
+.users{
+  border-radius:30px;
+}
 /* How it works */
 .how-title {
   margin: 80px 0 32px;
@@ -322,6 +324,21 @@ grid-template-columns: 1fr;
 }
 
 /* ===== MAP ===== */
+
+
+.map-card {
+  width: 520px;
+  height: 420px;
+  border-radius: 20px;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+#map {
+  width: 100%;
+  height: 100%;
+}
+
 .map-card {
   border-radius: 28px;
   overflow: hidden;

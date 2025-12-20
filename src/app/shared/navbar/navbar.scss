@@ -89,3 +89,36 @@
   height: 100%;
   object-fit: cover;
 }
+.menu-dropdown {
+  position: absolute;
+  top: 60px;
+  right: 80px;
+  display: flex;
+  gap: 8px;
+  background: white;
+  padding: 6px 8px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.menu-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: none;
+  border-radius: 8px;
+  background: #f5f6f7;
+  color: #333;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.menu-btn i {
+  font-size: 14px;
+}
+
+.menu-btn:hover {
+  background: #e8e9ea;
+}

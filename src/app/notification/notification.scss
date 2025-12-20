@@ -114,3 +114,43 @@
   color: #9ca3af;
   white-space: nowrap;
 }
+
+.notification-header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center; 
+  width: 100%;                 /* full width of the card */
+  background-color: #f1f5f9;   /* gray background */
+  padding: 1px 0;             
+  // border-bottom: 1px solid #e5e7eb;
+  box-sizing: border-box;       /* ensure padding doesn’t break width */
+}
+
+.back-arrow {
+  position: absolute; 
+  left: 20px; 
+  cursor: pointer;
+  color: #141414;
+  font-size: 20px;
+
+  i {
+    display: block;
+  }
+
+  &:hover {
+    opacity: 0.8;
+  }
+}
+
+.title {
+  font-size: 20px;
+  font-weight: bold;
+  margin: 0;
+  text-align: center;
+  width: 100%;                /* take full width to center text */
+  color: #4b5563;             /* optional: darker gray text */
+}
+
+
+
