@@ -1,22 +1,25 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
+import { Observable } from 'rxjs';
 
 @Injectable({ providedIn: 'root' })
-export class NotificationService {
-  private BASE_URL = 'https://round8-cure-php-team-two.huma-volve.com/api/v1';
+export class NotificationService {private baseUrl = 'https://round8-cure-php-team-two.huma-volve.com/api/v1';
 
   constructor(private http: HttpClient) {}
 
-  getAll() {
-    return this.http.get<any>(`${this.BASE_URL}/notifications`);
+  // 🔔 get all notifications
+  getAll(): Observable<any> {
+    return this.http.get(`${this.baseUrl}/notifications`);
   }
 
-  getUnread() {
-    return this.http.get<any>(`${this.BASE_URL}/notifications/unread`);
+  // 🔔 get unread notifications
+  getUnread(): Observable<any> {
+    return this.http.get(`${this.baseUrl}/notifications/unread`);
   }
 
-  markRead(id: number) {
-    return this.http.post(`${this.BASE_URL}/notifications/${id}/read`, {});
+  // ✅ mark notification as read
+  markAsRead(id: number): Observable<any> {
+    return this.http.post(`${this.baseUrl}/notifications/${id}/read`, {});
   }
 }
 

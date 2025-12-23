@@ -1,48 +1,45 @@
 import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
-
+import { NotificationService } from '../services/notification';
 @Component({
   selector: 'app-notification',
   standalone: true,
-  imports: [CommonModule],           // ✅ only once
+  imports: [CommonModule],
   templateUrl: './notification.html',
-  styleUrls: ['./notification.scss'], // ✅ plural
+  styleUrls: ['./notification.scss'],
 })
-export class Notification {
-  constructor(private router: Router) {}
-   goBack() {
-    this.router.navigate(['/home']); // navigate back to home
+export class Notification implements OnInit {
+
+  notifications: any[] = [];
+
+  constructor(
+    private router: Router,
+    private notificationService: NotificationService
+  ) {}
+
+  ngOnInit(): void {
+    this.loadNotifications();
   }
-  notifications = [
-    {
-      type: 'upcoming',
-      title: 'Upcoming Appointment',
-      message: 'Reminder: You have an appointment with Dr. Emily Walker.',
-      time: '1h',
-      icon: 'fa-clock',
-    },
-    {
-      type: 'completed',
-      title: 'Appointment completed',
-      message:
-        'You have successfully booked your appointment with Dr. Emily Walker.',
-      time: '3h',
-      icon: 'fa-check',
-    },
-    {
-      type: 'cancelled',
-      title: 'Appointment Cancelled',
-      message:
-        'You have successfully cancelled your appointment with Dr. David Patel.',
-      time: '4h',
-      icon: 'fa-xmark',
-    },
-  ];
+
+  loadNotifications(): void {
+    this.notificationService.getUnread().subscribe({
+      next: (res) => {
+        this.notifications = res.notifications || [];
+      },
+      error: (err) => {
+        console.error('Notifications Error', err);
+      }
+    });
+  }
+
+  goBack(): void {
+    this.router.navigate(['/home']);
+  }
+
+  markRead(id: number): void {
+    this.notificationService.markAsRead(id).subscribe(() => {
+      this.loadNotifications();
+    });
+  }
 }
-
-
-
-
-
-

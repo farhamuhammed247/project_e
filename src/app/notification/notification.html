@@ -10,7 +10,17 @@
     </div>
 
     <div class="notification-list">
-      <div class="notification-item" *ngFor="let n of notifications">
+
+      <!-- Empty State -->
+      <div *ngIf="notifications.length === 0" class="empty">
+        No notifications found 🔔
+      </div>
+
+      <!-- Notifications -->
+      <div
+        class="notification-item"
+        *ngFor="let n of notifications"
+      >
         <div class="icon" [ngClass]="n.type">
           <i class="fa-solid" [ngClass]="n.icon"></i>
         </div>
@@ -22,6 +32,7 @@
 
         <span class="time">{{ n.time }}</span>
       </div>
+
     </div>
   </div>
 </div>
